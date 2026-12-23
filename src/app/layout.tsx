@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import Footer from "@/components/Footer";
 import "./globals.css";
 import "./hero.css";
@@ -12,9 +12,11 @@ import "./contact.css";
 import "./episode.css";
 import "./landing.css";
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+// DM Sans (latin, variable weight), stored in the repo so builds don't depend on Google Fonts.
+const dmSans = localFont({
+  src: "../fonts/dm-sans/dm-sans-latin-wght-normal.woff2",
+  weight: "400 800",
+  style: "normal",
   variable: "--font-dm-sans",
   display: "swap",
 });
